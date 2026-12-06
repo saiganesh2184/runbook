@@ -10,7 +10,8 @@ export default defineConfig({
   outputDir: 'e2e/.results',
   fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
-  reporter: [['list']],
+  // In CI the github reporter turns failures into check annotations, readable without logs access.
+  reporter: process.env.CI ? [['list'], ['github']] : [['list']],
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
