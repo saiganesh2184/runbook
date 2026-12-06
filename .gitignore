@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+e2e/.results/
+playwright-report/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+# personal backups exported from the app — never commit your own data
+backups/
+*.runbook-backup.json

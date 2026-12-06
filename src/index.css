@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens. One neutral ramp, one accent, three status colours. Everything else is
+  spacing and type. Components use these semantic names, never raw palette values, so the
+  light and dark themes stay consistent.
+*/
+:root {
+  --bg: #fbfbfa;
+  --bg-subtle: #f4f4f2;
+  --surface: #ffffff;
+  --hover: #efefec;
+  --border: #e4e4e0;
+  --border-strong: #d3d3cd;
+  --text: #1c1c1a;
+  --text-muted: #6b6b66;
+  --text-faint: #9a9a94;
+  --accent: #1f8a5b;
+  --accent-soft: #e3f3eb;
+  --accent-text: #ffffff;
+  --warn: #a5650b;
+  --warn-soft: #fbf0dc;
+  --danger: #b42318;
+  --danger-soft: #fbe7e5;
+  --info: #2a5db0;
+  --info-soft: #e6eefa;
+  --ring: #1f8a5b55;
+  --sticky-sand: #f7efd6;
+  --sticky-sage: #e2eee2;
+  --sticky-sky: #e1ecf6;
+  --sticky-rose: #f6e4e4;
+  --sticky-stone: #ecebe7;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f1012;
+  --bg-subtle: #141518;
+  --surface: #17181b;
+  --hover: #1f2024;
+  --border: #26272c;
+  --border-strong: #34363c;
+  --text: #e6e6e3;
+  --text-muted: #9b9c9f;
+  --text-faint: #6c6d72;
+  --accent: #3ecf8e;
+  --accent-soft: #163327;
+  --accent-text: #08130e;
+  --warn: #e3a64a;
+  --warn-soft: #33270f;
+  --danger: #f0706a;
+  --danger-soft: #3a1715;
+  --info: #7aa7f0;
+  --info-soft: #18243a;
+  --ring: #3ecf8e55;
+  --sticky-sand: #3a3423;
+  --sticky-sage: #233227;
+  --sticky-sky: #1f2b38;
+  --sticky-rose: #3a2426;
+  --sticky-stone: #2a2a2b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-text);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'SF Mono', Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+*:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; border-radius: 4px; }
+::selection { background: var(--accent-soft); }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Markdown rendering for technical notes */
+.prose-rb { line-height: 1.65; overflow-wrap: anywhere; }
+.prose-rb h1 { font-size: 1.35rem; font-weight: 600; margin: 1.2em 0 .5em; }
+.prose-rb h2 { font-size: 1.12rem; font-weight: 600; margin: 1.2em 0 .4em; }
+.prose-rb h3 { font-size: 1rem; font-weight: 600; margin: 1em 0 .3em; }
+.prose-rb p { margin: .55em 0; }
+.prose-rb ul { list-style: disc; padding-left: 1.3em; margin: .5em 0; }
+.prose-rb ol { list-style: decimal; padding-left: 1.3em; margin: .5em 0; }
+.prose-rb li { margin: .2em 0; }
+.prose-rb a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-rb blockquote { border-left: 2px solid var(--border-strong); padding-left: .9em; color: var(--text-muted); }
+.prose-rb code { font-family: var(--font-mono); font-size: .86em; background: var(--bg-subtle); border: 1px solid var(--border); padding: .05em .35em; border-radius: 4px; }
+.prose-rb pre { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 6px; padding: .8em 1em; overflow-x: auto; margin: .8em 0; }
+.prose-rb pre code { background: none; border: 0; padding: 0; font-size: .84em; }
+.prose-rb table { border-collapse: collapse; margin: .8em 0; display: block; overflow-x: auto; }
+.prose-rb th, .prose-rb td { border: 1px solid var(--border); padding: .3em .6em; text-align: left; }
+.prose-rb hr { border-color: var(--border); margin: 1.2em 0; }
+.prose-rb > :first-child { margin-top: 0; }
+
+/* highlight.js — muted token colours that work on both themes */
+.hljs-comment, .hljs-quote { color: var(--text-faint); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #8957e5; }
+.dark .hljs-keyword, .dark .hljs-selector-tag, .dark .hljs-built_in { color: #c4a5f5; }
+.hljs-string, .hljs-attr { color: #1a7f37; }
+.dark .hljs-string, .dark .hljs-attr { color: #7ee2a8; }
+.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable { color: #b35900; }
+.dark .hljs-number, .dark .hljs-literal, .dark .hljs-variable, .dark .hljs-template-variable { color: #f2b673; }
+.hljs-title, .hljs-section, .hljs-name { color: #0b63c4; }
+.dark .hljs-title, .dark .hljs-section, .dark .hljs-name { color: #8fbaf5; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
