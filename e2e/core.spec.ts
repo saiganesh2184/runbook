@@ -105,9 +105,12 @@ test('daily quiz: answers autosave, MCQ auto-scores, written answers are self-gr
   await page.clock.setFixedTime(new Date('2026-12-09T08:00:00+05:30'));
   await page.reload();
   await page.getByRole('button', { name: /Review \d+ due/ }).click();
+  // wait for the card to render (written card shows "Show answer", MCQ card shows options) before branching
   const showAnswer = page.getByRole('button', { name: 'Show answer' });
+  const mcqOption = page.locator('button.block').first();
+  await expect(showAnswer.or(mcqOption)).toBeVisible();
   if (await showAnswer.isVisible()) await showAnswer.click();
-  else await page.locator('button.block').first().click(); // multiple-choice card: pick an option
+  else await mcqOption.click(); // multiple-choice card: pick an option
   await expect(page.getByText('How well did you recall it?')).toBeVisible();
   await page.screenshot({ path: 'e2e/.results/revision.png', fullPage: true });
   await page.getByRole('button', { name: /^Good/ }).click();
